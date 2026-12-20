@@ -7,6 +7,7 @@ Choose a module or search for a function name. Import the imaging module explici
    :maxdepth: 1
 
    io
+   datastructure
    seismic
    well
    rockphysics

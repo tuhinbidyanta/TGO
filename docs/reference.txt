@@ -1,8 +1,28 @@
 io|Optional readers load traces and curves in file order. Supply a local path as a string or Path object.
-read_segy|Load a SEG-Y line without sorting.|path to SEG-Y. Check offset scalars, units and delays manually.|Dictionary with traces (trace, sample), offsets, dt in seconds and samples_ms.
+read_segy|Load a SEG-Y line without sorting.|path to SEG-Y and optional headers mapping from field name to one-based byte position. Check offset scalars, units and delays manually.|Dictionary with traces (trace, sample), offsets, dt in seconds and samples_ms.
 read_las|Load a LAS well.|path to LAS with curve mnemonics.|Dictionary of one-dimensional arrays keyed by mnemonic.
 read_dlis|Read all frames using dlisio.|path to DLIS. Validate vendor-specific channels independently.|List of structured arrays, one per frame.
 read_npy|Open an array without eager loading.|path to a numeric NPY file. Pickles are disabled.|Read-only NumPy memory map.
+read|Open a supported file and retain its format for inspection.|path, optional axes list or nested mapping, and keyword arguments for the selected reader.|Dataset with data, metadata and a diagram method.
+formats|List supported file extensions.|No arguments.|Dictionary mapping extensions to reader names.
+read_binary|Memory-map headerless numeric data.|path, explicit dtype such as >f4 for big-endian float32, shape and C or F order. Byte count must match.|Read-only NumPy memory map.
+read_table|Read CSV, TSV, XYZ, TXT, XLSX or Parquet.|path and pandas reader options. XYZ and TXT default to whitespace with no header.|DataFrame by default.
+read_npz|Read a numeric NumPy archive.|path to an NPZ file without pickled objects.|Dictionary of named arrays.
+read_json|Decode JSON or GeoJSON without coordinate conversion.|path to UTF-8 JSON.|Nested Python data.
+read_mat|Read pre-v7.3 MATLAB data.|path. For HDF5-based files inspect with read_hdf5 instead.|Dictionary of MATLAB variables.
+read_hdf5|Read HDF5 datasets and nested groups eagerly.|path and optional group or dataset key. Only hard links are followed during group traversal.|Array, scalar or nested mapping.
+read_netcdf|Read NetCDF variables recursively.|path. Loads all groups into memory.|Mapping of variables, dimensions, units and groups.
+read_zarr|Open a local Zarr store in read-only mode.|path to a Zarr directory.|Lazy array or nested mapping of arrays.
+read_raster|Read GeoTIFF pixels and spatial metadata.|path to a local raster.|Masked bands, CRS, affine transform and no-data value.
+read_waveforms|Read SU, SAC or miniSEED using ObsPy.|path with matching extension. Check the interpretation of timing metadata for SU.|List of trace dictionaries with samples, dt in seconds, start and ID.
+
+datastructure|Inspect loaded data without scanning numeric arrays. The same module is available under ``tgeo.datastructure`` and ``tgeo.datadtructure``. See :doc:`structures` for interactive examples.
+Dataset|Wrap loaded content and its axis names.|data, format name kind, optional axes and metadata.|Notebook-friendly wrapper. Use .data for numerical processing.
+Dataset.diagram|Plot a hierarchy of loaded fields.|Optional axes, limit and depth forwarded to diagram.|Matplotlib figure.
+describe|Extract an inspection tree.|data, optional axis labels, maximum children per node and depth.|Nested dictionaries with name, detail and children.
+html|Generate a collapsible notebook tree with escaped labels.|data and options accepted by describe.|HTML string for IPython display.
+diagram|Render a tree with array sizes, names and axes.|data, optional axes list or mapping, per-node limit and depth. Select a smaller subtree for more than 400 rows.|Matplotlib figure suitable for SVG, PNG or PDF export.
+catalog|Explore common survey and model layouts without a file.|No arguments.|Mapping of example layouts. Actual axis order varies by survey.
 
 seismic|Rust kernels process float64 arrays. Time is the last axis. A CMP is one gather shaped (trace, time) with one offset in metres per trace.
 bandpass|Retain FFT bins within an inclusive frequency band.|x traces, dt seconds, low and high in Hz up to Nyquist. Pad edges to limit ringing.|Filtered array with original shape.

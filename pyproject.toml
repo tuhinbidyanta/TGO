@@ -4,16 +4,18 @@ build-backend="maturin"
 
 [project]
 name="tgo"
-version="0.2.0"
+version="0.3.0"
 requires-python=">=3.10"
 dependencies=["numpy>=1.23"]
 
 [project.optional-dependencies]
 advanced=["torch>=2.2","scipy>=1.11"]
 io=["segyio","lasio","dlisio"]
+formats=["pandas>=2","openpyxl","pyarrow","scipy","h5py","netCDF4","rasterio","obspy","zarr>=3"]
 plot=["matplotlib"]
 test=["pytest","segyio","lasio","matplotlib"]
 
 [tool.maturin]
 python-source="python"
 module-name="tgo._native"
+python-packages=["tgo","tgeo"]

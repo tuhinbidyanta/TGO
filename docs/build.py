@@ -78,3 +78,22 @@ for section in (root.parent / "reference.txt").read_text().strip().split("\n\n")
         body += f"{key}\n{'-'*len(key)}\n\n.. py:{tag}:: {key}{sig}\n\n   {summary}\n\n   **Inputs** — {params}\n\n   :returns: {returns}\n\n"
     (root / f"{name}.rst").write_text(body)
 (root / "api.rst").write_text(api)
+
+import tempfile
+import numpy as np
+import tgeo
+
+with tempfile.TemporaryDirectory() as directory:
+    path = Path(directory) / "shots.npz"
+    np.savez(
+        path,
+        shots=np.zeros((2, 180, 11), dtype="f4"),
+        dt=0.001,
+        receiver_x=np.arange(11) * 10,
+    )
+    d = tgeo.io.read(
+        path, axes={"shots": ["shot", "time", "receiver"], "receiver_x": ["receiver"]}
+    )
+(root / "shots.inc").write_text(tgeo.datastructure.html(d))
+(root / "atlas.inc").write_text(tgeo.datastructure.html(tgeo.datastructure.catalog()))
+d.diagram().savefig(root / "_static/shots.svg", bbox_inches="tight")

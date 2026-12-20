@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m pip install ".[advanced,test]" -r docs/requirements.txt
+      - run: python -m pip install ".[advanced,test,formats]" -r docs/requirements.txt
       - run: python -m pytest -q
         env:
           MPLBACKEND: Agg

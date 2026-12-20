@@ -42,6 +42,7 @@ First calculation
    :hidden:
 
    start
+   structures
    tutorials
    api
    methods

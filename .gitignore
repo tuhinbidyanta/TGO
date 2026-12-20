@@ -6,3 +6,4 @@ __pycache__/
 .pytest_cache/
 /web/
 /docs/site/_static/*.svg
+/docs/site/*.inc

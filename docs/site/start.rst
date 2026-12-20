@@ -12,7 +12,7 @@ Use Python 3.10 or newer, stable Rust with Cargo and a native linker. Start in t
 
    python -m venv .venv
    source .venv/bin/activate
-   python -m pip install ".[io,plot,test,advanced]"
+   python -m pip install ".[io,plot,test,advanced,formats]"
    python -m pytest -q
    python examples/invert.py
 
@@ -23,6 +23,7 @@ Choose dependencies
 
 * **Core** — install with ``python -m pip install .`` for NumPy and the compiled extension.
 * **io** — SEG-Y, LAS and DLIS readers use segyio, lasio and dlisio.
+* **formats** — extended readers for tables, waveforms, geospatial grids and scientific archives.
 * **plot** — Matplotlib for gathers, velocity sections and logs.
 * **advanced** — SciPy for spatial statistics, joint inversion and fault scores. PyTorch for differentiable imaging.
 * **test** — pytest and reader and plotting dependencies. Install advanced too for all numerical tests.

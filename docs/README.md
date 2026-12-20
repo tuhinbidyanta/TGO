@@ -1,5 +1,6 @@
-# TGO 0.2.0 | User guide
+# TGO 0.3.0 | User guide
 
+[File structures and reader guide](https://tgo-geoscience.loftyorchid7.chatgpt.site/structures.html)
 [Home](../README.md) · [Seismic](#seismic) · [Wells](#wells) · [FWI](#fwi) · [Fields](#fields) · [Limits](#limits)
 
 ## Install

@@ -1,11 +1,11 @@
 project = "TGO"
 copyright = "2026 TGO"
-release = "0.2.0"
+release = "0.3.0"
 extensions = ["sphinx_design"]
 html_theme = "pydata_sphinx_theme"
 html_title = "TGO · Geoscience"
 html_theme_options = {
-    "logo": {"text": "TGO  /  0.2.0"},
+    "logo": {"text": "TGO  /  0.3.0"},
     "show_toc_level": 2,
     "navbar_end": ["search-button", "theme-switcher"],
     "show_nav_level": 2,
