@@ -174,6 +174,7 @@ fn gather(
 #[pymodule]
 fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(migrate, m)?)?;
+    m.add_function(wrap_pyfunction!(deconvolve, m)?)?;
     m.add_function(wrap_pyfunction!(traces, m)?)?;
     m.add_function(wrap_pyfunction!(gather, m)?)?;
     m.add_function(wrap_pyfunction!(wave::solve, m)?)?;
@@ -210,6 +211,34 @@ fn migrate(
                 }
             }
         }
+    }
+    Ok(out)
+}
+
+#[pyfunction]
+fn deconvolve(data: PyReadonlyArray2<f64>, wavelet: Vec<f64>, water: f64) -> PyResult<Vec<f64>> {
+    let n = data.shape()[1];
+    require(
+        n > 0 && !wavelet.is_empty() && wavelet.len() <= n && water > 0.,
+        "check length and water level",
+    )?;
+    let mut p = FftPlanner::new();
+    let f = p.plan_fft_forward(n);
+    let inv = p.plan_fft_inverse(n);
+    let mut w: Vec<_> = wavelet.into_iter().map(|x| Complex::new(x, 0.)).collect();
+    w.resize(n, Complex::default());
+    f.process(&mut w);
+    let peak = w.iter().map(|c| c.norm_sqr()).fold(0., f64::max);
+    require(peak > 0., "empty spectrum")?;
+    let mut out = Vec::new();
+    for row in data.as_slice()?.chunks(n) {
+        let mut z: Vec<_> = row.iter().map(|&x| Complex::new(x, 0.)).collect();
+        f.process(&mut z);
+        for (a, b) in z.iter_mut().zip(&w) {
+            *a = *a * b.conj() / (b.norm_sqr() + water * peak)
+        }
+        inv.process(&mut z);
+        out.extend(z.iter().map(|x| x.re / n as f64))
     }
     Ok(out)
 }

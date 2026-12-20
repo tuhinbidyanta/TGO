@@ -1,4 +1,4 @@
-# TGO 0.1.0 | User guide
+# TGO 0.2.0 | User guide
 
 [Home](../README.md) · [Seismic](#seismic) · [Wells](#wells) · [FWI](#fwi) · [Fields](#fields) · [Limits](#limits)
 
@@ -113,10 +113,16 @@ Use SI inputs with positive depths, spacing, frequency and resistivity.
 
 ## Limits
 
-CPU only. The solver stores one shot's full time history during inversion, about 8 × nz × nx × nt bytes plus working arrays. The wrapper rejects histories above 2 GiB. Smaller runs can still exceed available RAM. No survey geometry reconstruction, source estimation or field calibration is automatic.
+See the [reference](https://tgo-geoscience.loftyorchid7.chatgpt.site/api.html) and [methods and limits](https://tgo-geoscience.loftyorchid7.chatgpt.site/methods.html). The core tutorial above uses the CPU solver. Version 0.2 adds optional PyTorch modelling and inversion, LSRTM, RTM, geostatistics, joint linear inversion, log analysis and velocity priors.
 
-Future work includes checkpointing, CUDA, MPI, elastic and 3D propagation, RTM, L-BFGS, additional misfits, deconvolution, advanced log and NMR interpretation, horizon and fault tracking, ML, geostatistics, reservoir simulation and joint inversion. These are outside the current release.
+## Rebuild documentation
 
-## Developer map
+In an environment with the current package and advanced and plot extras installed, run
 
-Rust kernels live in [lib.rs](../src/lib.rs), [earth.rs](../src/earth.rs) and [wave.rs](../src/wave.rs). The [Python package](../python/tgo) handles conversions, optional I/O, stage control, line search and plots. The current release uses a single Rust crate. [Tests](../tests/test_tgo.py) cover numerical identities, synthetic gathers, file round trips, plots, gradient consistency and optimization. DLIS requires separate validation on representative files.
+```bash
+python -m pip install -r docs/requirements.txt
+python docs/build.py
+sphinx-build -W -d target/doctrees docs/site target/html
+```
+
+The generator runs the trusted tutorial examples, draws the figures and reads API signatures. Commit changes to reference.txt and the hand-written pages. Only publish the resulting HTML directory after review.

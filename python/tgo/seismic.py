@@ -56,3 +56,12 @@ def stack(x, offsets, dt, velocity):
 def migrate(section, dt, dx, velocity, aperture):
     x = arr(section)
     return np.asarray(_native.migrate(x, dt, dx, velocity, aperture)).reshape(x.shape)
+
+
+def deconvolve(x, wavelet, water=0.001):
+    x = arr(x)
+    if not x.size:
+        raise ValueError("empty input")
+    return np.asarray(
+        _native.deconvolve(x.reshape(-1, x.shape[-1]), wavelet, water)
+    ).reshape(x.shape)

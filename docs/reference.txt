@@ -1,0 +1,70 @@
+io|Optional readers load traces and curves in file order. Supply a local path as a string or Path object.
+read_segy|Load a SEG-Y line without sorting.|path to SEG-Y. Check offset scalars, units and delays manually.|Dictionary with traces (trace, sample), offsets, dt in seconds and samples_ms.
+read_las|Load a LAS well.|path to LAS with curve mnemonics.|Dictionary of one-dimensional arrays keyed by mnemonic.
+read_dlis|Read all frames using dlisio.|path to DLIS. Validate vendor-specific channels independently.|List of structured arrays, one per frame.
+read_npy|Open an array without eager loading.|path to a numeric NPY file. Pickles are disabled.|Read-only NumPy memory map.
+
+seismic|Rust kernels process float64 arrays. Time is the last axis. A CMP is one gather shaped (trace, time) with one offset in metres per trace.
+bandpass|Retain FFT bins within an inclusive frequency band.|x traces, dt seconds, low and high in Hz up to Nyquist. Pad edges to limit ringing.|Filtered array with original shape.
+agc|Divide by local RMS. Avoid before amplitude inversion.|x traces, radius in samples on either side.|Normalized traces.
+rms|Measure local root mean square.|x traces and nonnegative integer radius in samples.|RMS at each input sample.
+phase|Compute wrapped analytic phase.|x real traces.|Radians in the original shape.
+envelope|Compute analytic signal magnitude.|x real traces.|Nonnegative amplitude array.
+deconvolve|Invert a known wavelet in the frequency domain.|x traces, causal wavelet starting at index zero, water as positive fraction of peak spectral power. Pad to avoid circular wraparound.|Regularized reflectivity estimate of the same shape.
+semblance|Scan trial RMS velocities using a seven-sample coherence window.|x CMP, offsets, dt seconds, velocities vector in m/s.|Panel shaped (velocity, time).
+nmo|Interpolate along hyperbolic moveout curves.|x CMP, offsets, dt seconds, velocity scalar or vector over time in m/s. No stretch mute.|Corrected gather with zero fill.
+stack|Apply NMO then average live samples.|Uncorrected x CMP, offsets, dt seconds, velocity in m/s.|One stacked trace.
+migrate|Sum constant-speed diffraction curves.|Zero-offset section (trace, time), dt seconds, dx metres, velocity m/s and integer aperture half-width in traces.|Migrated section without amplitude correction.
+
+well|Use fractional outputs and field-calibrated endpoints. Core log transforms use Rust. NMR statistics use NumPy.
+shale_volume|Linearly scale gamma ray and clip to the unit interval.|gr values and clean and shale endpoints in matching units. shale must exceed clean.|Shale fraction.
+density_porosity|Convert bulk density into porosity.|rhob, matrix and fluid in g/cm³. Matrix must be denser than fluid.|Clipped fractional porosity.
+archie|Estimate saturation for a clean formation.|rt and rw in Ω·m, phi fractional porosity, a tortuosity factor, m cementation exponent, n saturation exponent.|Clipped water fraction with NaN for nonpositive rt or phi.
+permeability|Evaluate a Timur-type power law.|phi and positive irreducible saturation swi as fractions. Calibrate coefficient using core data.|Estimated permeability in the calibration units.
+nmr|Partition a T2 distribution and compute its log mean.|Nonnegative amplitude with bins last, positive t2 bin times and cutoff in ms. Supply porosity-scaled amplitudes for pore fractions.|Tuple of bound volume, free volume and logarithmic mean T2 in ms.
+
+rockphysics|Normal-incidence relations for positive impedance logs.
+impedance|Multiply velocity by density.|vp in m/s and rho in kg/m³, broadcastable.|Acoustic impedance in rayl.
+reflectivity|Compute interface contrasts.|ai positive 1D impedance series.|Same length reflection series beginning at zero.
+invert_reflectivity|Reconstruct impedance recursively.|rc exact coefficients with absolute value below one, initial impedance. Index zero is ignored. Do not use a band-limited trace directly.|1D impedance series.
+
+fields|Analytical reference models. Horizontal positions and positive burial depths are measured in metres.
+gravity|Vertical attraction of a point mass.|x profile, mass in kg, depth and horizontal center.|Anomaly in mGal.
+magnetic|Vertical field from a vertical dipole.|x profile, moment in A·m², depth and center.|Field in nT.
+wenner|Compute apparent resistivity for equal spacing.|voltage in V, nonzero current in A, spacing in m.|Apparent resistivity in Ω·m.
+skin_depth|Estimate attenuation length in a nonmagnetic half-space.|Positive resistivity in Ω·m and frequency in Hz.|Skin depth in metres.
+
+fwi|Rust CPU modelling uses arrays shaped (z, x). Data use (shot, time, receiver). Geometry, ricker and forward are also exported directly under tgo.
+Geometry|Describe a regular grid and fixed receiver spread.|dx in m, dt in s, lists of interior source and receiver index tuples and pad in cells. Use (z, y, x) only for 3D imaging.|Acquisition descriptor.
+ricker|Sample a Ricker wavelet.|frequency in Hz, dt seconds, nt samples, optional delay in seconds defaulting to 1.5 periods.|One-dimensional source series.
+forward|Propagate one acoustic shot per source.|model velocity in m/s, geometry and shared wavelet.|Predicted shot cube.
+gradient|Differentiate half the sum of squared residuals.|model in m/s, geometry, wavelet and observed shot cube.|Scalar loss and velocity gradient with model shape.
+FWI|Configure projected steepest descent.|bounds as minimum and maximum velocities in m/s, step as maximum trial change in m/s.|Configured solver.
+FWI.run|Fit the observed data with backtracking.|observed shot cube, initial_model in m/s, geometry, wavelet and maximum epochs.|Result with accepted loss history.
+FWI.multiscale|Low-pass both observations and wavelet at each stage.|As for run with strictly increasing cutoffs in Hz. epochs applies per stage.|List of Result objects. Compare loss within a stage.
+Result|Store a completed inversion.|velocity grid, loss list including initial objective, predicted shot data.|Dataclass with those three attributes.
+
+imaging|Experimental PyTorch backend for 2D and 3D. Supply floating tensors on the desired device. Use tgo.Geometry with the same number of spatial axes. Data order is (shot, time, receiver).
+simulate|Simulate pressure or vertical displacement at unit density.|vp in m/s, geometry, wavelet, optional vs in m/s with Vp² greater than twice Vs². Positive block enables checkpointing every block samples.|Differentiable shot tensor.
+invert|Fit acoustic or elastic models with L-BFGS.|initial Vp grid, observed tensor, geometry, wavelet, optional starting vs, outer epochs, loss chosen from l2, l1 or ncc, block for checkpointing.|Tuple of fitted Vp, Vs or None, and loss history.
+born|Apply the acoustic velocity Jacobian.|background and perturbation velocity grids in m/s, geometry and wavelet.|Linearized scattered data.
+rtm|Backpropagate data with the transposed velocity Jacobian.|background velocity, scattered data, geometry, wavelet, optional checkpoint block size.|Adjoint image with grid shape.
+lsrtm|Solve the acoustic Born least-squares problem by conjugate gradients.|background velocity, scattered data, geometry, wavelet and maximum epochs.|Estimated velocity perturbation in m/s.
+
+interpretation|Pick events on arrays with samples last. Check polarity and inspect picks visually.
+first_break|Find the first absolute amplitude threshold crossing.|x traces, positive threshold in amplitude units.|Sample index or −1 per trace.
+horizon|Follow the strongest nearby absolute peak.|section (trace, time), seed sample on first trace, search radius in samples.|Picked sample per trace. May jump between events.
+fault_score|Estimate adjacent trace discontinuity with SciPy.|section (trace, time) and moving window radius in samples.|One minus normalized dot product, shape (traces − 1, time). Polarity reversals can also score highly.
+
+reservoir|Small dense models for interpretation and appraisal.
+kriging|Perform ordinary kriging with exponential covariance.|points and targets as coordinate matrices, values per point, scale in coordinate units, nonnegative diagonal nugget.|Estimate at each target. Uses SciPy.
+oil_volume|Sum volumetric oil initially in place.|area in m², net or gross thickness in m, fractional phi, sw and ntg, formation volume factor bo. Use ntg of one for net thickness.|Stock tank volume in m³.
+joint_inversion|Solve a damped linear system for shared parameters.|List of operators with common column count and corresponding observation vectors. Prewhiten blocks before stacking. damping multiplies the identity.|Least-squares parameter vector from SciPy.
+
+ml|A supervised baseline for small training sets. Hold out survey groups when validating generalization.
+velocity_prior|Fit dual ridge regression and predict a starting model.|features shaped (examples, features), models shaped (examples, ...), single query vector and positive ridge. Scale features consistently.|Predicted grid. Check bounds before inversion.
+
+plot|Matplotlib views. Call show or savefig after plotting.
+section|Display a seismic line.|data (trace, time), dt seconds and optional ax.|Axes with time increasing downward.
+velocity|Render a velocity model.|model (z, x) in m/s, dx in metres and optional ax.|Axes with depth increasing downward and a color bar.
+well|Compare curves on linked tracks.|depth vector and named curves of equal length, for example GR and RHOB.|Figure with one track per curve.

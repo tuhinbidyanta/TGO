@@ -1,0 +1,9 @@
+html[data-theme=light]{--pst-color-primary:#006961;--pst-color-link:#006961;--pst-color-secondary:#b7441d;--pst-color-text-base:#24364a;--pst-color-background:#fcfefd}
+html[data-theme=dark]{--pst-color-primary:#58d5c2;--pst-color-link:#58d5c2}
+.navbar-brand p{font-weight:850;color:var(--pst-color-primary);letter-spacing:-.04em}
+.bd-header{border-top:4px solid #007d73}
+.bd-article h1{font-weight:760;letter-spacing:-.045em}
+.bd-article h2{font-size:1.55rem;font-weight:650;letter-spacing:-.025em}
+.bd-article p{line-height:1.7}
+.sd-card{border-radius:12px!important;border-top:3px solid #00877c!important}
+dl.py dt.sig{border-left:4px solid #00877c;padding:1em;overflow-wrap:anywhere}

@@ -23,3 +23,22 @@ def archie(rt, phi, rw, a=1.0, m=2.0, n=2.0):
 
 def permeability(phi, swi, coefficient=8581.0):
     return calc("timur", phi, swi, coefficient, 4.4, 2.0)
+
+
+def nmr(amplitude, t2, cutoff=33.0):
+    import numpy as np
+
+    a, t = np.asarray(amplitude, float), np.asarray(t2, float)
+    if (
+        t.ndim != 1
+        or a.shape[-1] != len(t)
+        or np.any(t <= 0)
+        or np.any(a < 0)
+        or np.any(a.sum(-1) <= 0)
+    ):
+        raise ValueError("invalid T2 spectrum")
+    return (
+        a[..., t <= cutoff].sum(-1),
+        a[..., t > cutoff].sum(-1),
+        np.exp((a @ np.log(t)) / a.sum(-1)),
+    )
