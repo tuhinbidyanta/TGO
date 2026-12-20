@@ -13,7 +13,7 @@ def illustrations():
     env = {}
     for page in ("index", "start", "tutorials"):
         for code in re.findall(
-            r"\.\. code-block:: python\n\n((?:   .+\n)+)",
+            r"\.\. code-block:: python\n\n((?:   .*\n|\n)+)",
             (root / f"{page}.rst").read_text(),
         ):
             exec(textwrap.dedent(code), env)
@@ -110,7 +110,7 @@ def well_examples():
     for name, fn in inspect.getmembers(well, inspect.isfunction):
         if fn.__module__ == well.__name__:
             assert f".. py:function:: {name}{inspect.signature(fn)}" in page, name
-    for code in re.findall(r"\.\. code-block:: python\n\n((?:   .+\n)+)", page):
+    for code in re.findall(r"\.\. code-block:: python\n\n((?:   .*\n|\n)+)", page):
         if "read_las" not in code:
             exec(textwrap.dedent(code), {})
     z = np.linspace(1000, 1030, 301)
