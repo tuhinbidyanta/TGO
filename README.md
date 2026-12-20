@@ -14,6 +14,16 @@ flowchart TD
  F --> E
 ```
 
+## Install from [PyPI](https://pypi.org/project/tgeo/)
+
+```bash
+python -m pip install tgeo
+```
+
+For readers and diagrams install ``tgeo[io,formats,plot]``. Use `import tgeo` in Python.
+
+## Build from source
+
 With Python 3.10+, current stable Rust and a native linker, run from the cloned repository:
 
 ```bash
