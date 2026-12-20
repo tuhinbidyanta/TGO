@@ -52,6 +52,8 @@ for section in (root.parent / "reference.txt").read_text().strip().split("\n\n")
     name, description = head.split("|")
     mod = importlib.import_module("tgo." + name)
     api += "   " + name + "\n"
+    if name == "well":
+        continue
     title = "tgo." + name
     body = (
         title
@@ -97,3 +99,43 @@ with tempfile.TemporaryDirectory() as directory:
 (root / "shots.inc").write_text(tgeo.datastructure.html(d))
 (root / "atlas.inc").write_text(tgeo.datastructure.html(tgeo.datastructure.catalog()))
 d.diagram().savefig(root / "_static/shots.svg", bbox_inches="tight")
+
+
+def well_examples():
+    import inspect
+    import numpy as np
+    from tgeo import well
+
+    page = (root / "well.rst").read_text()
+    for name, fn in inspect.getmembers(well, inspect.isfunction):
+        if fn.__module__ == well.__name__:
+            assert f".. py:function:: {name}{inspect.signature(fn)}" in page, name
+    for code in re.findall(r"\.\. code-block:: python\n\n((?:   .+\n)+)", page):
+        if "read_las" not in code:
+            exec(textwrap.dedent(code), {})
+    z = np.linspace(1000, 1030, 301)
+    sand = np.exp(-(((z - 1015) / 4.7) ** 2))
+    gr = 92 - 55 * sand + 4 * np.sin(3 * z) + 3 * np.cos(1.5 * z)
+    phi = well.density_porosity(2.49 - 0.2 * sand + 0.018 * np.cos(2 * z))
+    vsh = well.shale_volume(gr, 25, 125)
+    sw = well.archie(6 + 28 * sand, phi, 0.1)
+    k = well.permeability(phi, 0.25)
+    fig, axes = plt.subplots(1, 5, figsize=(11, 4.6), sharey=True, layout="constrained")
+    for ax, x, label, col in zip(
+        axes,
+        [gr, vsh, phi, sw, k],
+        ["GR (API)", "Shale fraction", "Porosity", "Water saturation", "k (K = 8581)"],
+        ["#075e55", "#96531a", "#1561a6", "#513da3", "#ad3731"],
+    ):
+        ax.axhspan(1011, 1019, color="#e8f5f3")
+        ax.grid(alpha=0.25)
+        ax.plot(x, z, color=col, lw=2)
+        ax.set_title(label, color=col)
+        ax.set_ylim(1030, 1000)
+    axes[0].set_ylabel("Depth (m)")
+    axes[4].set_xscale("log")
+    fig.savefig(root / "_static/well-tracks.svg")
+    plt.close(fig)
+
+
+well_examples()

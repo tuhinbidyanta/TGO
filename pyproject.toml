@@ -25,5 +25,5 @@ module-name="tgo._native"
 python-packages=["tgo","tgeo"]
 
 [project.urls]
-Documentation="https://tgo-geoscience.loftyorchid7.chatgpt.site"
-"API reference"="https://tgo-geoscience.loftyorchid7.chatgpt.site/api.html"
+Documentation="https://tuhinbidyanta.github.io/TGO"
+"API reference"="https://tuhinbidyanta.github.io/TGO/api.html"

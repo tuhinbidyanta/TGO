@@ -27,6 +27,8 @@ Process a seismic gather, estimate rock properties from well logs or invert a wa
 
       Explore signatures, units and return values.
 
+See :doc:`well` for petrophysical equations, worked examples and a multi-track log plot.
+
 First calculation
 -----------------
 

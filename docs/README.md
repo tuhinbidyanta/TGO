@@ -1,6 +1,6 @@
 # TGO 0.3.0 | User guide
 
-[File structures and reader guide](https://tgo-geoscience.loftyorchid7.chatgpt.site/structures.html)
+[File structures and reader guide](https://tuhinbidyanta.github.io/TGO/structures.html)
 [Home](../README.md) · [Seismic](#seismic) · [Wells](#wells) · [FWI](#fwi) · [Fields](#fields) · [Limits](#limits)
 
 ## Install
@@ -114,7 +114,7 @@ Use SI inputs with positive depths, spacing, frequency and resistivity.
 
 ## Limits
 
-See the [reference](https://tgo-geoscience.loftyorchid7.chatgpt.site/api.html) and [methods and limits](https://tgo-geoscience.loftyorchid7.chatgpt.site/methods.html). The core tutorial above uses the CPU solver. Version 0.2 adds optional PyTorch modelling and inversion, LSRTM, RTM, geostatistics, joint linear inversion, log analysis and velocity priors.
+See the [reference](https://tuhinbidyanta.github.io/TGO/api.html) and [methods and limits](https://tuhinbidyanta.github.io/TGO/methods.html). The core tutorial above uses the CPU solver. Version 0.2 adds optional PyTorch modelling and inversion, LSRTM, RTM, geostatistics, joint linear inversion, log analysis and velocity priors.
 
 ## Rebuild documentation
 

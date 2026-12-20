@@ -1,7 +1,7 @@
 project = "TGO"
 copyright = "2026 TGO"
 release = "0.3.0"
-extensions = ["sphinx_design"]
+extensions = ["sphinx_design", "sphinx.ext.mathjax"]
 html_theme = "pydata_sphinx_theme"
 html_title = "TGO · Geoscience"
 html_theme_options = {

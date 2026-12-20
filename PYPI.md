@@ -2,7 +2,7 @@
 
 Geoscience tools for Python with a Rust numerical core. Inspect seismic gathers, work with well logs and run small acoustic inversions.
 
-[Documentation](https://tgo-geoscience.loftyorchid7.chatgpt.site) · [API reference](https://tgo-geoscience.loftyorchid7.chatgpt.site/api.html)
+[Documentation](https://tuhinbidyanta.github.io/TGO) · [API reference](https://tuhinbidyanta.github.io/TGO/api.html)
 
 Install in a clean Python 3.10+ environment. This distribution also supplies the legacy import name tgo. Avoid installing it alongside the unrelated tgo optimization package.
 
