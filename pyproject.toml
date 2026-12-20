@@ -3,7 +3,11 @@ requires=["maturin>=1.7,<2"]
 build-backend="maturin"
 
 [project]
-name="tgo"
+name="tgeo"
+description="Geoscience tools for seismic processing, well logs, data inspection and waveform inversion"
+readme="PYPI.md"
+authors=[{name="Tuhin Bidyanta"}]
+keywords=["geophysics","seismic","petrophysics","inversion"]
 version="0.3.0"
 requires-python=">=3.10"
 dependencies=["numpy>=1.23"]
@@ -19,3 +23,7 @@ test=["pytest","segyio","lasio","matplotlib"]
 python-source="python"
 module-name="tgo._native"
 python-packages=["tgo","tgeo"]
+
+[project.urls]
+Documentation="https://tgo-geoscience.loftyorchid7.chatgpt.site"
+"API reference"="https://tgo-geoscience.loftyorchid7.chatgpt.site/api.html"

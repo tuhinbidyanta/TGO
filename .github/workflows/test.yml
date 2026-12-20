@@ -15,7 +15,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install maturin pytest numpy segyio lasio matplotlib
       - run: maturin build --release --locked
-      - run: python -m pip install --no-index --no-deps --find-links target/wheels tgo
+      - run: python -m pip install --no-index --no-deps --find-links target/wheels tgeo
       - run: python -m pytest -q
         env:
           MPLBACKEND: Agg
